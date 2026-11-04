@@ -178,7 +178,7 @@ function App() {
       `Name: ${name}\nEmail: ${email}\nProject type: ${projectType}\n\nProject details:\n${message}`
     );
 
-    window.location.href = `mailto:akinemm60@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:akinemma60@gmail.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
 
@@ -463,9 +463,9 @@ function App() {
               </p>
 
               <div className="contact-list">
-                <a href="mailto:akinemm60@gmail.com">
+                <a href="mailto:akinemma60@gmail.com">
                   <Mail size={18} />
-                  akinemm60@gmail.com
+                  akinemma60@gmail.com
                 </a>
                 <a href="tel:+2347033170489">
                   <Phone size={18} />
@@ -547,7 +547,7 @@ function App() {
             <h3>Connect</h3>
             <ul>
               <li>
-                <a href="mailto:akinemm60@gmail.com">Email</a>
+                <a href="mailto:akinemma60@gmail.com">Email</a>
               </li>
               <li>
                 <a href="tel:+2347033170489">Phone</a>
