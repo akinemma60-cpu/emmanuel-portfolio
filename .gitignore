@@ -37,3 +37,7 @@ secrets*
 *.njsproj
 *.sln
 *.sw?
+# Browser testing profiles - do not upload
+review-cdp-profile/
+review-mobile-profile/
+review-profile/
