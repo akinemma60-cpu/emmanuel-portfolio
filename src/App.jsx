@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useMemo } from 'react';
+import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -8,280 +8,15 @@ import {
   ExternalLink,
   Mail,
   Menu,
+  Moon,
+  Sun,
   X,
+  MapPin,
+  Waves,
+  Anchor,
+  Sparkles,
 } from 'lucide-react';
 import './App.css';
-
-const navItems = [
-  { label: 'Work', href: '#work' },
-  { label: 'About', href: '#about' },
-  { label: 'Capabilities', href: '#capabilities' },
-  { label: 'Contact', href: '#contact' },
-];
-
-const currentYear = new Date().getFullYear();
-
-const projects = [
-  {
-    number: '01',
-    name: 'LUMIÈRE',
-    type: 'E-commerce Concept',
-    tag: 'Demo',
-    tagColor: 'gold',
-    summary:
-      'A luxury fragrance e-commerce concept featuring an elegant product catalog, detailed product pages with image galleries, a fragrance consultation wizard, and a complete checkout experience. Built as a polished frontend demonstration of modern e-commerce UX patterns.',
-    longSummary: [
-      'The project explores how to translate the sensory, intimate experience of fragrance shopping into a digital interface. Rather than a standard grid of products, LUMIÈRE uses an editorial approach: full-bleed imagery, generous whitespace, and typography that feels closer to a niche perfume magazine than a typical storefront.',
-      'Key technical challenges included building a performant image zoom component for product detail pages, a multi-step consultation wizard that adapts recommendations based on user preferences, and a cart/checkout flow that maintains state across sessions without a backend.',
-      'The codebase demonstrates component composition patterns, Context API for global state (cart, favorites, comparison), custom hooks for media queries and scroll position, and CSS Modules for scoped, maintainable styling.',
-    ],
-    stack: [
-      { name: 'React 19', category: 'core' },
-      { name: 'JavaScript (ES2024)', category: 'core' },
-      { name: 'CSS Modules', category: 'styling' },
-      { name: 'Context API', category: 'state' },
-      { name: 'Custom Hooks', category: 'architecture' },
-      { name: 'IntersectionObserver', category: 'performance' },
-    ],
-    highlights: [
-      'Multi-page catalog with real-time search and category filtering',
-      'Product detail pages with 360° image gallery and variant selection',
-      'Fragrance consultation wizard with personalized recommendations',
-      'Persistent cart drawer and multi-step checkout flow',
-      'Fully responsive across all breakpoints with touch-optimized interactions',
-      'Zero-runtime CSS with CSS Modules and custom properties',
-    ],
-    website: 'https://euphonious-selkie-7b8212.netlify.app/',
-    github: 'https://github.com/akinemma60-cpu/lumiere',
-    image: '/projects/lumiere.jpg',
-    alt: 'LUMIÈRE luxury fragrance homepage with editorial product presentation',
-    theme: 'lumiere',
-    featured: true,
-    accent: '#c9a86c',
-  },
-  {
-    number: '02',
-    name: 'NEXA',
-    type: 'Business Workspace',
-    tag: 'Demo',
-    tagColor: 'blue',
-    summary:
-      'A business management workspace with authentication, a dashboard for products, customers and orders, and sales analytics. Includes sign-in, account creation, password recovery, and a protected workspace area.',
-    longSummary: [
-      'NEXA was built to explore full-stack patterns using Supabase as a backend-as-a-service. The application implements a complete authentication flow: email/password sign-up, sign-in with session persistence, protected routes, and password recovery via email.',
-      'The workspace area features a responsive sidebar navigation, a dashboard with key metrics cards, and CRUD interfaces for products, customers, and orders. Data is fetched and mutated through Supabase client with Row Level Security policies ensuring users only access their own data.',
-      'Charts are rendered with a lightweight charting library, and the UI adapts to different screen sizes with a collapsible sidebar on mobile.',
-    ],
-    stack: [
-      { name: 'React 19', category: 'core' },
-      { name: 'Supabase Auth', category: 'backend' },
-      { name: 'PostgreSQL', category: 'backend' },
-      { name: 'Row Level Security', category: 'backend' },
-      { name: 'Recharts', category: 'visualization' },
-      { name: 'React Router v6', category: 'routing' },
-    ],
-    highlights: [
-      'Complete auth flow: sign-up, sign-in, password reset, session persistence',
-      'Protected routes with automatic redirect on auth state change',
-      'Dashboard with metrics cards, recent activity, and quick actions',
-      'Full CRUD for products, customers, orders with optimistic updates',
-      'Sales analytics with interactive charts (revenue, orders, top products)',
-      'Responsive layout with collapsible sidebar navigation',
-    ],
-    website: 'https://spontaneous-hotteok-73c234.netlify.app/',
-    github: 'https://github.com/akinemma60-cpu/nexa',
-    image: '/projects/nexa.png',
-    alt: 'NEXA business workspace sign-in and dashboard interface',
-    theme: 'nexa',
-    featured: false,
-    accent: '#5a8fd9',
-  },
-  {
-    number: '03',
-    name: 'NOVA',
-    type: 'Digital Asset Dashboard',
-    tag: 'Demo',
-    tagColor: 'emerald',
-    summary:
-      'A dark, information-dense dashboard for exploring digital assets. Combines market overview, price performance charts, asset details, and holder analytics in a single cohesive interface.',
-    longSummary: [
-      'NOVA tackles the challenge of presenting high-density financial data in a way that remains scannable and actionable. The interface uses a dark theme optimized for extended viewing sessions, with a carefully calibrated color system for positive/negative movements, warnings, and neutral states.',
-      'The dashboard aggregates data from multiple API endpoints and presents it through interactive charts (candlestick, line, area), sortable/filterable data tables, and detail drawers. Performance optimizations include virtualized lists for large datasets, debounced search, and memoized chart components.',
-    ],
-    stack: [
-      { name: 'React 19', category: 'core' },
-      { name: 'Chart.js', category: 'visualization' },
-      { name: 'CSS Grid', category: 'layout' },
-      { name: 'TanStack Virtual', category: 'performance' },
-      { name: 'Custom Hooks', category: 'architecture' },
-    ],
-    highlights: [
-      'Real-time market overview with key metrics and sparklines',
-      'Interactive price charts with multiple timeframes (1H, 24H, 7D, 30D, 1Y)',
-      'Asset detail views with holder distribution and transaction history',
-      'Virtualized data tables with sorting, filtering, and column resizing',
-      'Dark theme with semantic color system for financial data',
-      'Responsive layout that reflows from multi-column to stacked on mobile',
-    ],
-    website: 'https://kaleidoscopic-meringue-735664.netlify.app/',
-    github: 'https://github.com/akinemma60-cpu/nova',
-    image: '/projects/nova.png',
-    alt: 'NOVA digital asset dashboard with Bitcoin market overview and charts',
-    theme: 'nova',
-    featured: false,
-    accent: '#3aa87a',
-  },
-  {
-    number: '04',
-    name: "God's Grace Driving School",
-    type: 'Business Website',
-    tag: 'Live',
-    tagColor: 'amber',
-    summary:
-      'A local driving school website presenting manual and automatic lesson packages, instructor information, and a contact enquiry flow. Clean, accessible design focused on conversion for a small business.',
-    longSummary: [
-      'This project was built for a real client — a driving school in Accra, Ghana. The goal was a simple, trustworthy website that converts visitors into enquiries. The design prioritizes clarity: lesson packages are presented with clear pricing, instructor credentials build trust, and the contact form is frictionless.',
-      'The site uses Formspree for form handling without a backend, and is deployed on Netlify with automatic HTTPS. Performance is optimized through code splitting, image optimization, and minimal JavaScript.',
-    ],
-    stack: [
-      { name: 'React 19', category: 'core' },
-      { name: 'CSS Grid / Flexbox', category: 'layout' },
-      { name: 'Formspree', category: 'backend' },
-      { name: 'Netlify', category: 'hosting' },
-    ],
-    highlights: [
-      'Lesson packages for manual and automatic transmission with clear pricing',
-      'Instructor profiles with credentials and availability',
-      'FAQ section addressing common learner questions',
-      'Contact form with Formspree integration and honeypot spam protection',
-      'Mobile-first responsive layout with touch-friendly targets',
-      'SEO optimized with semantic HTML and meta tags',
-    ],
-    website: 'https://gods-grace-driving-academy.netlify.app/',
-    github: 'https://github.com/akinemma60-cpu/driving-school',
-    image: '/projects/driving-academy.png',
-    alt: "God's Grace Driving School homepage with lesson packages and contact form",
-    theme: 'driving',
-    featured: false,
-    accent: '#e8a838',
-  },
-  {
-    number: '05',
-    name: 'HGL Guest House',
-    type: 'Hospitality Website',
-    tag: 'Live',
-    tagColor: 'rose',
-    summary:
-      'A guest house website for a property in East Legon, Accra. Presents room categories with indicative rates, facilities, location context, and a booking enquiry flow.',
-    longSummary: [
-      'HGL Guest House serves international and local travelers. The design balances aspiration (showcasing the property at its best) with utility (clear rates, easy enquiry). Room categories use a card layout with image galleries, and the booking enquiry form captures dates, guest count, and special requests.',
-      'The site includes a location section with an embedded map and nearby attractions, helping visitors contextualize the stay. Images are optimized and served via Netlify\'s image CDN.',
-    ],
-    stack: [
-      { name: 'React 19', category: 'core' },
-      { name: 'CSS Grid / Flexbox', category: 'layout' },
-      { name: 'Formspree', category: 'backend' },
-      { name: 'Netlify Image CDN', category: 'performance' },
-    ],
-    highlights: [
-      'Room categories with descriptions, amenities, and indicative pricing',
-      'Facilities showcase with lightbox image gallery',
-      'Location map with nearby landmarks and transport links',
-      'Booking enquiry form with date picker and guest selection',
-      'Responsive design optimized for international mobile visitors',
-      'Fast loading with optimized images and minimal JS bundle',
-    ],
-    website: 'https://lucky-strudel-207a67.netlify.app/',
-    github: 'https://github.com/akinemma60-cpu/hgl-guest-house',
-    image: '/projects/hgl-guest-house.png',
-    alt: 'HGL Guest House homepage with room options and booking enquiry',
-    theme: 'hgl',
-    featured: false,
-    accent: '#d96a7a',
-  },
-];
-
-const capabilities = [
-  {
-    category: 'Frontend Core',
-    icon: Code2,
-    accent: 'gold',
-    skills: [
-      { name: 'React / Next.js', level: 92, detail: 'Hooks, Suspense, Server Components, performance patterns' },
-      { name: 'TypeScript', level: 85, detail: 'Strict mode, generics, utility types, inference' },
-      { name: 'JavaScript (ES2024)', level: 95, detail: 'Modern syntax, modules, async patterns, V8 internals' },
-      { name: 'HTML5 / Semantic Markup', level: 95, detail: 'Accessibility-first, SEO-aware, microdata' },
-      { name: 'CSS3 / Custom Properties', level: 93, detail: 'Container queries, cascade layers, logical properties' },
-      { name: 'Responsive / Adaptive Design', level: 90, detail: 'Mobile-first, fluid type, container-based layouts' },
-    ],
-  },
-  {
-    category: 'Architecture & State',
-    icon: Code2,
-    accent: 'blue',
-    skills: [
-      { name: 'Component Architecture', level: 90, detail: 'Composition, compound components, render props, HOCs' },
-      { name: 'State Management', level: 85, detail: 'Context, Redux Toolkit, Zustand, Jotai, server state' },
-      { name: 'Data Fetching', level: 88, detail: 'TanStack Query, SWR, GraphQL, REST, caching strategies' },
-      { name: 'Performance Optimization', level: 82, detail: 'Code splitting, memoization, virtualization, bundle analysis' },
-      { name: 'Testing', level: 75, detail: 'Vitest, React Testing Library, Playwright, CI integration' },
-      { name: 'Design Systems', level: 80, detail: 'Tokens, component libraries, Storybook, documentation' },
-    ],
-  },
-  {
-    category: 'Backend & Infrastructure',
-    icon: GithubIcon,
-    accent: 'emerald',
-    skills: [
-      { name: 'Supabase / PostgreSQL', level: 85, detail: 'Auth, RLS, realtime, edge functions, migrations' },
-      { name: 'Node.js / Edge Runtimes', level: 80, detail: 'API routes, middleware, streaming, serverless' },
-      { name: 'Authentication & Authorization', level: 85, detail: 'OAuth, JWT, sessions, MFA, RBAC, passkeys' },
-      { name: 'Database Design', level: 78, detail: 'Schema modeling, indexing, query optimization, migrations' },
-      { name: 'API Design', level: 82, detail: 'REST, GraphQL, tRPC, versioning, rate limiting' },
-      { name: 'DevOps / Deployment', level: 85, detail: 'Vercel, Netlify, Docker, GitHub Actions, preview deploys' },
-    ],
-  },
-  {
-    category: 'Product & Craft',
-    icon: Code2,
-    accent: 'rose',
-    skills: [
-      { name: 'UI/UX Sensibility', level: 88, detail: 'Visual hierarchy, motion, micro-interactions, accessibility' },
-      { name: 'Design Tools', level: 82, detail: 'Figma, design tokens, handoff specs, prototyping' },
-      { name: 'Product Thinking', level: 85, detail: 'User flows, edge cases, analytics, experimentation' },
-      { name: 'Technical Writing', level: 80, detail: 'README, API docs, architecture decision records, RFCs' },
-      { name: 'Code Review & Mentorship', level: 85, detail: 'Constructive feedback, pairing, knowledge sharing' },
-      { name: 'Debugging & Observability', level: 82, detail: 'DevTools, logging, error boundaries, Sentry, profiling' },
-    ],
-  },
-];
-
-const processSteps = [
-  {
-    number: '01',
-    title: 'Understand',
-    text: 'Start with the people the product is for. Define the problem, the constraints, and what success looks like before writing code.',
-    detail: 'Stakeholder interviews, user research, competitive audit, technical discovery, success metrics definition.',
-  },
-  {
-    number: '02',
-    title: 'Design',
-    text: 'Shape the experience through wireframes and high-fidelity designs. Consider every screen size, interaction, and edge case.',
-    detail: 'Information architecture, user flows, wireframes, design system, high-fidelity mockups, prototyping, design review.',
-  },
-  {
-    number: '03',
-    title: 'Build',
-    text: 'Implement with clean, maintainable code. Component-driven architecture, thoughtful state management, performance from day one.',
-    detail: 'Project setup, component library, feature development, API integration, testing, code review, CI/CD.',
-  },
-  {
-    number: '04',
-    title: 'Refine',
-    text: 'Polish the details: animations, accessibility, loading states, error handling. Ship, measure, and iterate based on real usage.',
-    detail: 'QA, accessibility audit, performance budget, analytics setup, launch, monitoring, iteration cycles.',
-  },
-];
 
 function GithubIcon({ size = 16 }) {
   return (
@@ -301,24 +36,284 @@ function LinkedinIcon({ size = 16 }) {
   );
 }
 
-function TwitterIcon({ size = 16 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
-    </svg>
-  );
-}
+const navItems = [
+  { label: 'Work', href: '#work' },
+  { label: 'Journey', href: '#journey' },
+  { label: 'Craft', href: '#craft' },
+  { label: 'Contact', href: '#contact' },
+];
+
+const currentYear = new Date().getFullYear();
+
+const projects = [
+  {
+    number: '01',
+    name: 'LUMIÈRE',
+    type: 'E-commerce Concept',
+    tag: 'Demo',
+    tagColor: 'sunset',
+    summary:
+      'A luxury fragrance e-commerce concept exploring how to translate the sensory, intimate experience of perfume shopping into a digital interface. Editorial layouts, fragrance consultation wizard, and a complete checkout flow.',
+    longSummary: [
+      'The challenge: fragrance is inherently sensory — you smell, you feel, you remember. A screen can\'t transmit scent, but it can evoke the *feeling* of discovery. LUMIÈRE uses editorial design principles: generous whitespace, full-bleed imagery, typography that breathes like a niche perfume magazine.',
+      'Technical highlights: a performant 360° image zoom component for product detail, a multi-step consultation wizard that adapts recommendations to user preferences (fresh vs warm, day vs evening, signature vs exploration), and a cart/checkout flow that persists across sessions via Context + localStorage — no backend required.',
+      'Built as a frontend demonstration of modern e-commerce UX patterns: component composition, custom hooks for media queries and scroll position, CSS Modules for scoped styling, and IntersectionObserver for scroll-reveal animations.',
+    ],
+    stack: [
+      { name: 'React 19', category: 'core' },
+      { name: 'JavaScript (ES2024)', category: 'core' },
+      { name: 'CSS Modules', category: 'styling' },
+      { name: 'Context API', category: 'state' },
+      { name: 'Custom Hooks', category: 'architecture' },
+      { name: 'IntersectionObserver', category: 'performance' },
+    ],
+    highlights: [
+      'Multi-page catalog with real-time search & category filtering',
+      'Product detail pages with 360° image gallery & variant selection',
+      'Fragrance consultation wizard with personalized recommendations',
+      'Persistent cart drawer & multi-step checkout flow',
+      'Fully responsive with touch-optimized interactions',
+      'Zero-runtime CSS with CSS Modules & custom properties',
+    ],
+    website: 'https://euphonious-selkie-7b8212.netlify.app/',
+    github: 'https://github.com/akinemma60-cpu/lumiere',
+    image: '/projects/lumiere.jpg',
+    alt: 'LUMIÈRE luxury fragrance homepage — editorial product presentation',
+    theme: 'lumiere',
+    featured: true,
+    accent: 'sunset',
+  },
+  {
+    number: '02',
+    name: 'NEXA',
+    type: 'Business Workspace',
+    tag: 'Demo',
+    tagColor: 'ocean',
+    summary:
+      'A full-stack business management workspace with Supabase authentication, protected dashboard, CRUD for products/customers/orders, and sales analytics. Complete auth flow with password recovery.',
+    longSummary: [
+      'NEXA was built to explore production-grade full-stack patterns using Supabase as BaaS. The auth flow is complete: email/password signup, sign-in with session persistence, protected routes with automatic redirect, and password recovery via email.',
+      'The workspace features a responsive sidebar navigation, dashboard with metrics cards, and full CRUD interfaces for products, customers, and orders. Data flows through Supabase client with Row Level Security policies ensuring data isolation.',
+      'Charts rendered with Recharts; UI adapts to screen sizes with collapsible sidebar on mobile. Demonstrates real-world patterns: optimistic updates, loading states, error boundaries, and type-safe database access.',
+    ],
+    stack: [
+      { name: 'React 19', category: 'core' },
+      { name: 'Supabase Auth', category: 'backend' },
+      { name: 'PostgreSQL', category: 'backend' },
+      { name: 'Row Level Security', category: 'backend' },
+      { name: 'Recharts', category: 'visualization' },
+      { name: 'React Router v6', category: 'routing' },
+    ],
+    highlights: [
+      'Complete auth: signup, sign-in, password reset, session persistence',
+      'Protected routes with automatic redirect on auth state change',
+      'Dashboard with metrics, recent activity, quick actions',
+      'Full CRUD for products, customers, orders with optimistic updates',
+      'Sales analytics with interactive charts (revenue, orders, top products)',
+      'Responsive layout with collapsible sidebar navigation',
+    ],
+    website: 'https://spontaneous-hotteok-73c234.netlify.app/',
+    github: 'https://github.com/akinemma60-cpu/nexa',
+    image: '/projects/nexa.png',
+    alt: 'NEXA business workspace — sign-in and dashboard interface',
+    theme: 'nexa',
+    featured: false,
+    accent: 'ocean',
+  },
+  {
+    number: '03',
+    name: 'NOVA',
+    type: 'Digital Asset Dashboard',
+    tag: 'Demo',
+    tagColor: 'bronze',
+    summary:
+      'A dark, information-dense dashboard for exploring digital assets. Market overview, interactive price charts, asset details, and holder analytics in a cohesive interface optimized for data density.',
+    longSummary: [
+      'NOVA tackles the challenge of presenting high-density financial data in a way that remains scannable and actionable. A dark theme optimized for extended viewing, with a carefully calibrated semantic color system for positive/negative movements, warnings, and neutral states.',
+      'Aggregates data from multiple API endpoints; presents through interactive charts (candlestick, line, area), sortable/filterable data tables, and detail drawers. Performance: virtualized lists for large datasets, debounced search, memoized chart components.',
+    ],
+    stack: [
+      { name: 'React 19', category: 'core' },
+      { name: 'Chart.js', category: 'visualization' },
+      { name: 'CSS Grid', category: 'layout' },
+      { name: 'TanStack Virtual', category: 'performance' },
+      { name: 'Custom Hooks', category: 'architecture' },
+    ],
+    highlights: [
+      'Real-time market overview with key metrics & sparklines',
+      'Interactive price charts with multiple timeframes (1H–1Y)',
+      'Asset detail views with holder distribution & transaction history',
+      'Virtualized data tables with sorting, filtering, column resizing',
+      'Dark theme with semantic color system for financial data',
+      'Responsive layout reflowing from multi-column to stacked',
+    ],
+    website: 'https://kaleidoscopic-meringue-735664.netlify.app/',
+    github: 'https://github.com/akinemma60-cpu/nova',
+    image: '/projects/nova.png',
+    alt: 'NOVA digital asset dashboard — Bitcoin market overview & charts',
+    theme: 'nova',
+    featured: false,
+    accent: 'bronze',
+  },
+  {
+    number: '04',
+    name: "God's Grace Driving School",
+    type: 'Business Website',
+    tag: 'Live',
+    tagColor: 'coconut',
+    summary:
+      'A real client project for a driving school in Accra, Ghana. Clean, conversion-focused design presenting manual/automatic lesson packages, instructor profiles, and a frictionless enquiry flow.',
+    longSummary: [
+      'Built for a real client — a driving school in Accra. Goal: a simple, trustworthy website that converts visitors into enquiries. Design prioritizes clarity: lesson packages with transparent pricing, instructor credentials build trust, contact form is frictionless.',
+      'Uses Formspree for form handling without a backend; deployed on Netlify with automatic HTTPS. Performance optimized through code splitting, image optimization, and minimal JavaScript bundle.',
+    ],
+    stack: [
+      { name: 'React 19', category: 'core' },
+      { name: 'CSS Grid / Flexbox', category: 'layout' },
+      { name: 'Formspree', category: 'backend' },
+      { name: 'Netlify', category: 'hosting' },
+    ],
+    highlights: [
+      'Lesson packages for manual & automatic transmission with clear pricing',
+      'Instructor profiles with credentials & availability',
+      'FAQ section addressing common learner questions',
+      'Contact form with Formspree integration & honeypot spam protection',
+      'Mobile-first responsive layout with touch-friendly targets',
+      'SEO optimized with semantic HTML & meta tags',
+    ],
+    website: 'https://gods-grace-driving-academy.netlify.app/',
+    github: 'https://github.com/akinemma60-cpu/driving-school',
+    image: '/projects/driving-academy.png',
+    alt: "God's Grace Driving School homepage — lesson packages & contact form",
+    theme: 'driving',
+    featured: false,
+    accent: 'coconut',
+  },
+  {
+    number: '05',
+    name: 'HGL Guest House',
+    type: 'Hospitality Website',
+    tag: 'Live',
+    tagColor: 'sand',
+    summary:
+      'A guest house website for a property in East Legon, Accra. Room categories with indicative rates, facilities showcase, location context, and a booking enquiry flow for international travelers.',
+    longSummary: [
+      'Serves international and local travelers. Balances aspiration (showcasing the property at its best) with utility (clear rates, easy enquiry). Room categories use card layouts with image galleries; booking enquiry captures dates, guest count, special requests.',
+      'Includes location section with embedded map and nearby attractions. Images optimized and served via Netlify\'s image CDN. Fast loading with minimal JS bundle.',
+    ],
+    stack: [
+      { name: 'React 19', category: 'core' },
+      { name: 'CSS Grid / Flexbox', category: 'layout' },
+      { name: 'Formspree', category: 'backend' },
+      { name: 'Netlify Image CDN', category: 'performance' },
+    ],
+    highlights: [
+      'Room categories with descriptions, amenities, indicative pricing',
+      'Facilities showcase with lightbox image gallery',
+      'Location map with nearby landmarks & transport links',
+      'Booking enquiry form with date picker & guest selection',
+      'Responsive design optimized for international mobile visitors',
+      'Fast loading with optimized images & minimal JS bundle',
+    ],
+    website: 'https://lucky-strudel-207a67.netlify.app/',
+    github: 'https://github.com/akinemma60-cpu/hgl-guest-house',
+    image: '/projects/hgl-guest-house.png',
+    alt: 'HGL Guest House homepage — room options & booking enquiry',
+    theme: 'hgl',
+    featured: false,
+    accent: 'sand',
+  },
+];
+
+const journey = [
+  {
+    year: '2024',
+    title: 'Full-time Frontend',
+    company: 'Freelance / Contract',
+    location: 'Remote from Badagry, NG',
+    description: 'Building production React applications for clients across e-commerce, SaaS, and local businesses. Deepened expertise in Supabase, performance optimization, and design system implementation.',
+  },
+  {
+    year: '2023',
+    title: 'Frontend Developer',
+    company: 'Self-directed Learning',
+    location: 'Badagry, Lagos State',
+    description: 'Intensive year of building daily. Shipped 5+ production projects. Learned React, TypeScript, CSS architecture, Supabase, testing. Built the projects you see here.',
+  },
+  {
+    year: '2022',
+    title: 'Tech Transition',
+    company: 'From Business Admin',
+    location: 'Lagos, Nigeria',
+    description: 'Decided to pivot from business administration to software development. Started with HTML/CSS/JS, then React. The coconut trees in Badagry watched me debug my first useEffect.',
+  },
+];
+
+const craft = [
+  {
+    category: 'Frontend Core',
+    icon: Code2,
+    accent: 'sunset',
+    skills: [
+      { name: 'React / Next.js', level: 92, detail: 'Hooks, Suspense, Server Components, performance patterns' },
+      { name: 'TypeScript', level: 85, detail: 'Strict mode, generics, utility types, inference' },
+      { name: 'JavaScript (ES2024)', level: 95, detail: 'Modern syntax, modules, async patterns, V8 internals' },
+      { name: 'HTML5 / Semantic Markup', level: 95, detail: 'Accessibility-first, SEO-aware, microdata' },
+      { name: 'CSS3 / Custom Properties', level: 93, detail: 'Container queries, cascade layers, logical properties' },
+      { name: 'Responsive / Adaptive Design', level: 90, detail: 'Mobile-first, fluid type, container-based layouts' },
+    ],
+  },
+  {
+    category: 'Architecture & State',
+    icon: Code2,
+    accent: 'ocean',
+    skills: [
+      { name: 'Component Architecture', level: 90, detail: 'Composition, compound components, render props, HOCs' },
+      { name: 'State Management', level: 85, detail: 'Context, Zustand, Jotai, TanStack Query, server state' },
+      { name: 'Data Fetching', level: 88, detail: 'REST, GraphQL, tRPC, caching strategies, optimistic updates' },
+      { name: 'Performance Optimization', level: 82, detail: 'Code splitting, memoization, virtualization, bundle analysis' },
+      { name: 'Testing', level: 75, detail: 'Vitest, React Testing Library, Playwright, CI integration' },
+      { name: 'Design Systems', level: 80, detail: 'Tokens, component libraries, Storybook, documentation' },
+    ],
+  },
+  {
+    category: 'Backend & Infrastructure',
+    icon: Anchor,
+    accent: 'bronze',
+    skills: [
+      { name: 'Supabase / PostgreSQL', level: 85, detail: 'Auth, RLS, realtime, edge functions, migrations' },
+      { name: 'Node.js / Edge Runtimes', level: 80, detail: 'API routes, middleware, streaming, serverless' },
+      { name: 'Authentication & Authorization', level: 85, detail: 'OAuth, JWT, sessions, MFA, RBAC, passkeys' },
+      { name: 'Database Design', level: 78, detail: 'Schema modeling, indexing, query optimization, migrations' },
+      { name: 'API Design', level: 82, detail: 'REST, GraphQL, tRPC, versioning, rate limiting' },
+      { name: 'DevOps / Deployment', level: 85, detail: 'Vercel, Netlify, Docker, GitHub Actions, preview deploys' },
+    ],
+  },
+  {
+    category: 'Product & Craft',
+    icon: Sparkles,
+    accent: 'coconut',
+    skills: [
+      { name: 'UI/UX Sensibility', level: 88, detail: 'Visual hierarchy, motion, micro-interactions, accessibility' },
+      { name: 'Design Tools', level: 82, detail: 'Figma, design tokens, handoff specs, prototyping' },
+      { name: 'Product Thinking', level: 85, detail: 'User flows, edge cases, analytics, experimentation' },
+      { name: 'Technical Writing', level: 80, detail: 'README, API docs, ADRs, RFCs, blog posts' },
+      { name: 'Code Review & Mentorship', level: 85, detail: 'Constructive feedback, pairing, knowledge sharing' },
+      { name: 'Debugging & Observability', level: 82, detail: 'DevTools, logging, error boundaries, Sentry, profiling' },
+    ],
+  },
+];
 
 function Tag({ color, children }) {
   const colors = {
-    gold: 'var(--tag-gold)',
-    blue: 'var(--tag-blue)',
-    emerald: 'var(--tag-emerald)',
-    amber: 'var(--tag-amber)',
-    rose: 'var(--tag-rose)',
+    sunset: 'var(--accent-sunset)',
+    ocean: 'var(--accent-ocean)',
+    bronze: 'var(--accent-bronze)',
+    coconut: 'var(--accent-coconut)',
+    sand: 'var(--accent-sand)',
   };
   return (
-    <span className="project-tag" style={{ '--tag-color': colors[color] || colors.gold }}>
+    <span className="project-tag" style={{ '--tag-color': colors[color] || colors.sunset }}>
       {children}
     </span>
   );
@@ -332,7 +327,9 @@ function SkillBar({ level, delay = 0 }) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setTimeout(() => setAnimated(true), delay);
+          requestAnimationFrame(() => {
+            setTimeout(() => setAnimated(true), delay);
+          });
           observer.unobserve(entry.target);
         }
       },
@@ -356,7 +353,7 @@ function SkillBar({ level, delay = 0 }) {
   );
 }
 
-function ProjectCard({ project, index, isSelected, onSelect }) {
+function ProjectCard({ project, index, isSelected, _onSelect }) {
   const [hovered, setHovered] = useState(false);
   const cardRef = useRef(null);
 
@@ -389,7 +386,7 @@ function ProjectCard({ project, index, isSelected, onSelect }) {
         <div className="project-content">
           <div className="project-header">
             <div className="project-meta">
-              <span className="project-kicker" style={{ color: project.accent }}>{project.type}</span>
+              <span className="project-kicker" style={{ color: `var(--accent-${project.accent})` }}>{project.type}</span>
               <span className="project-number">{project.number}</span>
             </div>
             <h2>{project.name}</h2>
@@ -425,7 +422,7 @@ function ProjectCard({ project, index, isSelected, onSelect }) {
             <ul className="feature-list">
               {project.highlights.map((highlight, i) => (
                 <li key={i} style={{ transitionDelay: `${i * 50}ms` }}>
-                  <span className="feature-dot" style={{ background: project.accent }} aria-hidden="true"></span>
+                  <span className="feature-dot" style={{ background: `var(--accent-${project.accent})` }} aria-hidden="true"></span>
                   {highlight}
                 </li>
               ))}
@@ -485,7 +482,7 @@ function ProjectCard({ project, index, isSelected, onSelect }) {
 
       <div className="project-content">
         <div className="project-meta">
-          <span className="project-kicker" style={{ color: project.accent }}>{project.type}</span>
+          <span className="project-kicker" style={{ color: `var(--accent-${project.accent})` }}>{project.type}</span>
           <span className="project-number">{project.number}</span>
         </div>
         <h3>{project.name}</h3>
@@ -494,7 +491,7 @@ function ProjectCard({ project, index, isSelected, onSelect }) {
         <ul className="feature-list">
           {project.highlights.slice(0, 3).map((highlight, i) => (
             <li key={i} style={{ transitionDelay: `${i * 50}ms` }}>
-              <span className="feature-dot" style={{ background: project.accent }} aria-hidden="true"></span>
+              <span className="feature-dot" style={{ background: `var(--accent-${project.accent})` }} aria-hidden="true"></span>
               {highlight}
             </li>
           ))}
@@ -544,27 +541,68 @@ function ProjectCard({ project, index, isSelected, onSelect }) {
   );
 }
 
+function JourneyCard({ item, index }) {
+  return (
+    <article className="journey-card reveal" style={{ transitionDelay: `${index * 100}ms` }}>
+      <div className="journey-marker" aria-hidden="true">
+        <span className="journey-dot"></span>
+        <span className="journey-line"></span>
+      </div>
+      <div className="journey-content">
+        <div className="journey-header">
+          <time className="journey-year">{item.year}</time>
+          <h3>{item.title}</h3>
+        </div>
+        <p className="journey-company">{item.company}</p>
+        <p className="journey-location"><MapPin size={14} /> {item.location}</p>
+        <p className="journey-description">{item.description}</p>
+      </div>
+    </article>
+  );
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [scrollY, setScrollY] = useState(0);
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [cursor, setCursor] = useState({ x: 0, y: 0, visible: false });
   const menuButtonRef = useRef(null);
   const observerRef = useRef(null);
   const heroRef = useRef(null);
 
   useEffect(() => {
-    document.title = 'Akinruli Emmanuel | Frontend Developer';
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
+  }, [theme]);
+
+  useEffect(() => {
+    document.title = 'Akinruli Emmanuel | Frontend Developer from Badagry';
 
     const metaDescription = document.querySelector('meta[name="description"]');
     metaDescription?.setAttribute(
       'content',
-      'Akinruli Emmanuel — Frontend Developer building responsive websites and React applications. Selected projects: LUMIÈRE, NEXA, NOVA, and more.'
+      'Akinruli Emmanuel — Frontend Developer building responsive websites and React applications from Badagry, Lagos. Selected projects: LUMIÈRE, NEXA, NOVA, and more.'
     );
 
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    const handleMouseMove = (e) => {
+      setCursor({ x: e.clientX, y: e.clientY, visible: true });
+    };
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
   }, []);
 
   useEffect(() => {
@@ -620,6 +658,17 @@ function App() {
     <div className="portfolio-shell">
       <a href="#main-content" className="skip-link">Skip to content</a>
 
+      {cursor.visible && (
+        <div
+          className="custom-cursor"
+          style={{ left: cursor.x, top: cursor.y }}
+          aria-hidden="true"
+        >
+          <div className="cursor-dot"></div>
+          <div className="cursor-ring"></div>
+        </div>
+      )}
+
       <header className={`site-header ${scrollY > 30 ? 'scrolled' : ''}`}>
         <div className="container nav-wrap">
           <a href="#top" className="brand" aria-label="Akinruli Emmanuel — Home">
@@ -635,21 +684,32 @@ function App() {
             ))}
           </nav>
 
-          <a href="#contact" className="button primary-button header-button">
-            Get in touch <ArrowUpRight size={16} />
-          </a>
+          <div className="header-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              onClick={toggleTheme}
+            >
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
 
-          <button
-            ref={menuButtonRef}
-            type="button"
-            className="menu-button"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-            aria-controls="main-navigation"
-            onClick={() => setMenuOpen((v) => !v)}
-          >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+            <a href="#contact" className="button primary-button header-button">
+              Get in touch <ArrowUpRight size={16} />
+            </a>
+
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className="menu-button"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              aria-controls="main-navigation"
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -657,20 +717,29 @@ function App() {
         <section id="top" className="hero section reveal" ref={heroRef}>
           <div className="container hero-grid">
             <div className="hero-copy">
+              <div className="hero-origin">
+                <Waves size={16} aria-hidden="true" />
+                <span>Built from Badagry, Lagos</span>
+                <Waves size={16} aria-hidden="true" />
+              </div>
+
               <p className="eyebrow">
                 <span className="eyebrow-line" aria-hidden="true"></span>
                 Frontend Developer
                 <span className="eyebrow-divider" aria-hidden="true">/</span>
                 React Specialist
               </p>
+
               <h1>
-                I build interfaces<br />
+                I craft interfaces<br />
                 <span className="accent-word">that make sense.</span>
               </h1>
+
               <p className="hero-name">Akinruli Emmanuel</p>
+
               <p className="lede">
                 Clean architecture, considered design, and interactions that feel effortless.
-                Currently open to frontend roles and contract work.
+                Currently open to frontend roles and contract work — remotely from the coast.
               </p>
 
               <div className="cta-row">
@@ -685,7 +754,7 @@ function App() {
               <div className="hero-badges">
                 <span className="badge"><Code2 size={12} /> React & TypeScript</span>
                 <span className="badge"><GithubIcon size={12} /> Open Source</span>
-                <span className="badge">Remote First</span>
+                <span className="badge"><Waves size={12} /> Badagry, NG</span>
               </div>
             </div>
 
@@ -697,7 +766,7 @@ function App() {
                 </div>
                 <div className="stat">
                   <span className="stat-value" data-target="3">0</span>
-                  <span className="stat-label">Years Experience</span>
+                  <span className="stat-label">Years Writing Code</span>
                 </div>
                 <div className="stat">
                   <span className="stat-value" data-target="100">0</span>
@@ -708,15 +777,16 @@ function App() {
               <div className="hero-code-preview" aria-hidden="true">
                 <div className="code-header">
                   <div className="code-dots">
-                    <span style={{ background: '#c95a4a' }}></span>
-                    <span style={{ background: '#c9a86c' }}></span>
-                    <span style={{ background: '#3aa87a' }}></span>
+                    <span style={{ background: 'var(--accent-sunset)' }}></span>
+                    <span style={{ background: 'var(--accent-ocean)' }}></span>
+                    <span style={{ background: 'var(--accent-bronze)' }}></span>
                   </div>
-                  <span className="code-filename">interface.ts</span>
+                  <span className="code-filename">developer.ts</span>
                 </div>
                 <pre className="code-content"><code>{`interface Developer {
   name: string;
-  focus: 'frontend' | 'fullstack';
+  origin: 'Badagry, Lagos, Nigeria';
+  focus: 'frontend';
   stack: Technology[];
   philosophy: {
     code: 'clean' | 'pragmatic';
@@ -724,17 +794,23 @@ function App() {
     users: 'first';
   };
   currently: {
-    openToWork: boolean;
-    location: 'Ghana (remote)';
+    openToWork: true;
+    location: 'Remote from the coast';
+    timezone: 'WAT (UTC+1)';
   };
 }
 
 const akinruli: Developer = {
   name: 'Akinruli Emmanuel',
+  origin: 'Badagry, Lagos, Nigeria',
   focus: 'frontend',
-  stack: ['React', 'TypeScript', 'CSS', 'Node', 'PostgreSQL'],
+  stack: ['React', 'TypeScript', 'CSS', 'Node', 'PostgreSQL', 'Supabase'],
   philosophy: { code: 'clean', design: 'systematic', users: 'first' },
-  currently: { openToWork: true, location: 'Ghana (remote)' },
+  currently: {
+    openToWork: true,
+    location: 'Remote from the coast',
+    timezone: 'WAT (UTC+1)',
+  },
 };`}</code></pre>
               </div>
             </div>
@@ -752,7 +828,7 @@ const akinruli: Developer = {
           <div className="container">
             <div className="section-heading reveal">
               <p className="eyebrow">Selected Work <span className="eyebrow-line" aria-hidden="true"></span></p>
-              <h2>Projects built<br /><span>for real use.</span></h2>
+              <h2>Projects built<br /><span className="accent-word">for real use.</span></h2>
             </div>
 
             {featuredProject && (
@@ -778,84 +854,47 @@ const akinruli: Developer = {
           </div>
         </section>
 
-        <section id="about" className="section about-section reveal">
-          <div className="container about-grid">
-            <div className="about-heading">
-              <p className="eyebrow">About <span className="eyebrow-line" aria-hidden="true"></span></p>
-              <h2>Good web work starts<br />with <span className="accent-word">clear thinking.</span></h2>
+        <section id="journey" className="section journey-section">
+          <div className="container">
+            <div className="section-heading reveal">
+              <p className="eyebrow">Journey <span className="eyebrow-line" aria-hidden="true"></span></p>
+              <h2>Where I\'ve<br /><span className="accent-word">been.</span></h2>
             </div>
-            <div className="about-content">
-              <div className="about-copy">
-                <p>
-                  I'm Akinruli Emmanuel, a frontend developer interested in the details that make
-                  a website feel easy to use: a clear layout, responsive behaviour, and interactions
-                  that make sense.
-                </p>
-                <p>
-                  I work with React, TypeScript, HTML and CSS, and have also built with Supabase,
-                  PostgreSQL, and Node.js. My projects include e-commerce concepts, business workspaces,
-                  data dashboards, and websites for local businesses.
-                </p>
-                <p>
-                  Beyond the code, I care about the craft: semantic markup, accessible patterns,
-                  performant bundles, and a developer experience that scales.
-                </p>
+
+            <div className="journey-timeline">
+              {journey.map((item, index) => (
+                <JourneyCard key={item.year} item={item} index={index} />
+              ))}
+            </div>
+
+            <div className="journey-origin reveal" style={{ transitionDelay: '300ms' }}>
+              <div className="origin-badge">
+                <Waves size={20} aria-hidden="true" />
+                <span>Rooted in Badagry — where the lagoon meets the Atlantic</span>
               </div>
-              <div className="about-stats">
-                <div className="about-stat">
-                  <span className="stat-value">5</span>
-                  <span className="stat-label">Production Projects</span>
-                </div>
-                <div className="about-stat">
-                  <span className="stat-value">3+</span>
-                  <span className="stat-label">Years Writing Code</span>
-                </div>
-                <div className="about-stat">
-                  <span className="stat-value">15+</span>
-                  <span className="stat-label">Components Built</span>
-                </div>
-              </div>
-              <div className="about-links">
-                <a
-                  href="https://github.com/akinemma60-cpu"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link"
-                >
-                  <GithubIcon size={16} /> GitHub
-                </a>
-                <a
-                  href="https://linkedin.com/in/akinruliemmanuel"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link"
-                >
-                  <LinkedinIcon size={16} /> LinkedIn
-                </a>
-                <a
-                  href="mailto:akinemma60@gmail.com"
-                  className="text-link"
-                >
-                  <Mail size={16} /> Email
-                </a>
-              </div>
+              <p className="origin-text">
+                Badagry isn't just a location. It's the first storey building in Nigeria.
+                It's the Point of No Return. It's coconut trees lining the beach,
+                fishermen casting nets at dawn, and the smell of salt in the code I write.
+                This place teaches you patience — tides don't rush, and neither does good craft.
+              </p>
             </div>
           </div>
         </section>
 
-        <section id="capabilities" className="section capabilities-section reveal">
+        <section id="craft" className="section craft-section">
           <div className="container">
             <div className="section-heading">
-              <p className="eyebrow">Technical Capabilities <span className="eyebrow-line" aria-hidden="true"></span></p>
+              <p className="eyebrow">Craft <span className="eyebrow-line" aria-hidden="true"></span></p>
               <h2>What I<br /><span className="accent-word">work with.</span></h2>
             </div>
 
-            <div className="capabilities-grid">
-              {capabilities.map((group, groupIndex) => (
-                <article key={group.category} className="capability-card reveal" style={{ transitionDelay: `${groupIndex * 100}ms` }}>
-                  <div className="capability-header">
+            <div className="craft-grid">
+              {craft.map((group, groupIndex) => (
+                <article key={group.category} className="craft-card reveal" style={{ transitionDelay: `${groupIndex * 100}ms` }}>
+                  <div className="craft-header">
                     <div
-                      className="capability-icon"
+                      className="craft-icon"
                       style={{
                         background: `var(--accent-${group.accent}-soft)`,
                         color: `var(--accent-${group.accent})`,
@@ -883,29 +922,7 @@ const akinruli: Developer = {
           </div>
         </section>
 
-        <section className="section process-section reveal">
-          <div className="container">
-            <div className="section-heading">
-              <p className="eyebrow">Process <span className="eyebrow-line" aria-hidden="true"></span></p>
-              <h2>Clear steps.<br /><span className="accent-word">Careful details.</span></h2>
-            </div>
-            <div className="process-grid">
-              {processSteps.map((step, index) => (
-                <article key={step.number} className="process-card reveal" style={{ transitionDelay: `${index * 100}ms` }}>
-                  <div className="process-header">
-                    <span className="process-number">{step.number}</span>
-                    <div className="process-line" aria-hidden="true"></div>
-                  </div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                  <p className="process-detail">{step.detail}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" className="section contact-section reveal">
+        <section id="contact" className="section contact-section">
           <div className="container contact-grid">
             <div className="contact-copy">
               <p className="eyebrow">Contact <span className="eyebrow-line" aria-hidden="true"></span></p>
@@ -972,8 +989,12 @@ const akinruli: Developer = {
               <span className="brand-text">Akinruli Emmanuel</span>
             </a>
             <p className="footer-copy">
-              Frontend Developer building thoughtful experiences for the web.
+              Frontend Developer building thoughtful experiences for the web — from Badagry, Lagos.
             </p>
+            <div className="footer-origin">
+              <Waves size={16} aria-hidden="true" />
+              <span>Where the lagoon meets the Atlantic</span>
+            </div>
             <div className="footer-social">
               <a href="https://github.com/akinemma60-cpu" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <GithubIcon size={20} />
@@ -982,7 +1003,7 @@ const akinruli: Developer = {
                 <LinkedinIcon size={20} />
               </a>
               <a href="https://twitter.com/akinemma60" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-                <TwitterIcon size={20} />
+                <span style={{ fontSize: 20, fontWeight: 700 }}>✕</span>
               </a>
               <a href="mailto:akinemma60@gmail.com" aria-label="Email">
                 <Mail size={20} />
@@ -1007,8 +1028,8 @@ const akinruli: Developer = {
           </div>
         </div>
         <div className="container footer-bottom">
-          <p>© {currentYear} Akinruli Emmanuel</p>
-          <a href="#top">Back to top <ChevronUp size={14} /></a>
+          <p>© {currentYear} Akinruli Emmanuel — Built with React, TypeScript, and coconut water</p>
+          <a href="#top"><ChevronUp size={14} /> Back to top</a>
         </div>
       </footer>
     </div>
