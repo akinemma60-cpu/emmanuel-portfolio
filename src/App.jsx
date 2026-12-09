@@ -230,7 +230,7 @@ const capabilities = [
   },
   {
     category: 'Backend & Infrastructure',
-    icon: Github,
+    icon: GithubIcon,
     accent: 'emerald',
     skills: [
       { name: 'Supabase / PostgreSQL', level: 85, detail: 'Auth, RLS, realtime, edge functions, migrations' },
