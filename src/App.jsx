@@ -121,6 +121,19 @@ const projects = [
     alt: 'HGL Guest House homepage presenting room options and a booking enquiry form',
     theme: 'hgl',
   },
+  {
+    number: '05',
+    name: 'LUMIÈRE',
+    type: 'E-commerce Website Concept',
+    summary:
+      'A luxury fragrance e-commerce website concept featuring elegant product presentation, premium visual design and a modern shopping experience.',
+    stack: ['React', 'JavaScript', 'E-commerce UI'],
+    highlights: ['Elegant product showcase', 'Premium visual design', 'Modern shopping experience', 'Product detail pages'],
+    website: 'https://euphonious-selkie-7b8212.netlify.app/',
+    image: '/projects/lumiere.jpg',
+    alt: 'LUMIÈRE luxury fragrance emporium homepage with premium product presentation',
+    theme: 'lumiere',
+  },
 ];
 
 const processSteps = [
@@ -266,7 +279,7 @@ function App() {
             <a className="hero-feature reveal" href="#projects" aria-label="Explore featured project, NOVA digital asset dashboard">
               <div className="hero-feature-image">
                 <img src="/projects/nova.png" alt="" fetchPriority="high" />
-                <span className="feature-image-label"><span className="availability-dot" /> Selected project <span>01 / 04</span></span>
+                <span className="feature-image-label"><span className="availability-dot" /> Selected project <span>01 / 05</span></span>
               </div>
               <div className="hero-feature-caption">
                 <div><span className="project-kicker">Featured work</span><strong>NOVA <span>— Digital asset dashboard</span></strong></div>
@@ -284,7 +297,7 @@ function App() {
                 <p className="eyebrow">A selection of my work <span className="eyebrow-line" /></p>
                 <h2>Built to be useful.<br /><span>Made to feel right.</span></h2>
               </div>
-              <p className="section-aside">A collection of interfaces and websites shaped around real needs, from a market dashboard to local business experiences.</p>
+              <p className="section-aside">A collection of interfaces and websites shaped around real needs, from a market dashboard to local business experiences and a luxury e-commerce concept.</p>
             </div>
 
             <div className="project-list">
@@ -293,7 +306,7 @@ function App() {
                   <a className="project-visual" href={project.website} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name} live website`}>
                     <img src={project.image} alt={project.alt} loading="lazy" />
                     <span className="image-open" aria-hidden="true"><ArrowUpRight size={20} /></span>
-                    <span className="project-image-index">{project.number} <span>/ 04</span></span>
+                    <span className="project-image-index">{project.number} <span>/ 05</span></span>
                   </a>
 
                   <div className="project-content">

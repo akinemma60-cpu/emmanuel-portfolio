@@ -97,6 +97,7 @@
 .project-link:hover { gap: 13px; color: var(--accent-dark); }
 .project-card.nova .project-visual { background: #11121a; }
 .project-card.nexa .project-visual { background: #f5f6fb; }
+.project-card.lumiere .project-visual { background: #faf8f5; }
 
 .about-section { background: var(--paper-deep); }
 .about-grid { display: grid; grid-template-columns: 1fr .83fr; align-items: start; gap: clamp(50px, 11vw, 150px); }
